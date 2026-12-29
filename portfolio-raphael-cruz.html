@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Portfólio de Raphael Cruz, Analista de Dados especializado em Power BI, SQL e Business Intelligence para segurança pública e políticas públicas.">
+<link rel="icon" href="data:,">
+<title>Raphael Cruz — Analista de Dados | Power BI · SQL · BI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0618; --bg2:#120a2a; --panel:#170e33; --panel2:#1d1240;
+  --ink:#f4f1ff; --muted:#b9b0d9; --faint:#8d83b8;
+  --violet:#8b5cf6; --violet2:#6d28d9; --green:#2ee66b; --green2:#16c784;
+  --line:rgba(167,139,250,.22); --line2:rgba(46,230,107,.35);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+a{color:inherit}
+button,[role=button],summary{min-height:2.25rem}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(900px 520px at 85% -10%,rgba(109,40,217,.55),transparent 60%),
+  radial-gradient(700px 460px at -10% 110%,rgba(22,199,132,.28),transparent 60%),
+  linear-gradient(160deg,#160b36 0%,#0b0618 55%,#07140f 130%)}
+.hero::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(167,139,250,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.07) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:radial-gradient(80% 70% at 50% 30%,#000 30%,transparent 100%)}
+#spmap{position:absolute;right:-40px;top:50%;transform:translateY(-52%);width:min(620px,78vw);height:auto;opacity:.95;pointer-events:none}
+.hero-inner{position:relative;padding:64px 0 56px;max-width:640px}
+.avail{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line2);background:rgba(46,230,107,.08);
+  color:#a7f3c5;border-radius:999px;padding:8px 14px;font-size:.82rem;font-weight:600;letter-spacing:.02em}
+.avail i{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.avail i{animation:none}html{scroll-behavior:auto}}
+h1{font-size:clamp(2.9rem,9vw,5.2rem);line-height:.98;font-weight:900;letter-spacing:-.02em;margin:22px 0 6px;text-transform:uppercase}
+h1 .grad{background:linear-gradient(92deg,#c4b5fd 0%,var(--violet) 38%,var(--green) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:clamp(1.05rem,3.4vw,1.35rem);font-weight:700;color:#e6e0ff;margin:10px 0 0}
+.role span{color:var(--green)}
+.lead{color:var(--muted);font-size:1.05rem;max-width:34rem;margin:16px 0 0}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:12px 20px;border-radius:12px;
+  font-weight:700;font-size:.98rem;text-decoration:none;border:1px solid transparent;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:linear-gradient(92deg,#1fbf5f,#2ee66b);color:#04150a;box-shadow:0 8px 28px rgba(46,230,107,.35)}
+.btn-ghost{border-color:var(--line);background:rgba(23,14,51,.6);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--violet)}
+.btn svg{width:19px;height:19px;flex:none}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px;max-width:600px}
+.stat{border:1px solid var(--line);background:rgba(18,10,42,.66);backdrop-filter:blur(6px);border-radius:14px;padding:16px 14px}
+.stat b{display:block;font-size:1.9rem;font-weight:900;line-height:1;color:#fff}
+.stat b em{font-style:normal;color:var(--green)}
+.stat span{display:block;margin-top:7px;font-size:.8rem;color:var(--muted);line-height:1.35}
+
+/* ---------- SECTIONS ---------- */
+section{padding:64px 0 8px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--green);margin:0 0 10px}
+h2{font-size:clamp(1.7rem,5vw,2.4rem);font-weight:800;letter-spacing:-.01em;margin:0 0 14px;line-height:1.12}
+.sub{color:var(--muted);max-width:44rem;margin:0}
+.about-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;margin-top:8px;align-items:start}
+.about-grid p{color:var(--muted);margin:0 0 14px;font-size:1.02rem}
+.about-grid p strong{color:var(--ink)}
+.factbox{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(165deg,var(--panel2),var(--panel));padding:22px}
+.factbox h3{margin:0 0 14px;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;color:#d9d0ff}
+.fact{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid rgba(167,139,250,.14);font-size:.94rem}
+.fact:first-of-type{border-top:0}
+.fact span{color:var(--faint)}
+.fact b{text-align:right;font-weight:700}
+
+/* ---------- PROJECTS ---------- */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:28px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  background:linear-gradient(170deg,var(--panel2),#120a2a);text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}
+.card:hover{transform:translateY(-4px);border-color:rgba(46,230,107,.55);box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 0 1px rgba(46,230,107,.15)}
+.card.wide{grid-column:1/-1}
+.thumb{position:relative;height:190px;overflow:hidden;border-bottom:1px solid var(--line);
+  background:radial-gradient(420px 200px at 80% 0%,rgba(139,92,246,.4),transparent 65%),linear-gradient(150deg,#1c0f42,#0d0722)}
+.card.wide .thumb{height:210px}
+.thumb svg{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;top:14px;left:14px;z-index:2;font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.14em;
+  text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(11,6,24,.72);border:1px solid var(--line);color:#d9d0ff}
+.tag.pub{border-color:var(--line2);color:#a7f3c5}
+.card-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-body h3{margin:0;font-size:1.28rem;font-weight:800}
+.card-body p{margin:0;color:var(--muted);font-size:.96rem;flex:1}
+.open{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-weight:700;color:var(--green);font-size:.95rem}
+.open svg{width:16px;height:16px;transition:transform .18s}
+.card:hover .open svg{transform:translate(3px,-3px)}
+
+/* ---------- AWARD ---------- */
+.award{margin-top:28px;border:1px solid rgba(46,230,107,.4);border-radius:22px;padding:30px;position:relative;overflow:hidden;
+  background:radial-gradient(560px 260px at 100% 0%,rgba(46,230,107,.22),transparent 60%),radial-gradient(520px 300px at 0% 120%,rgba(139,92,246,.4),transparent 60%),linear-gradient(150deg,#1d1240,#0e2a1a)}
+.award .trophy{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:rgba(46,230,107,.14);border:1px solid var(--line2);margin-bottom:18px}
+.award .trophy svg{width:28px;height:28px;stroke:var(--green)}
+.award h3{margin:0 0 8px;font-size:clamp(1.4rem,4.5vw,1.9rem);font-weight:800;line-height:1.15}
+.award p{margin:0;color:#cfc7ee;max-width:42rem}
+.award .year{font-family:"IBM Plex Mono",monospace;color:var(--green);letter-spacing:.2em;font-size:.8rem;text-transform:uppercase;margin:0 0 10px}
+
+/* ---------- SKILLS ---------- */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.skill{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--panel)}
+.skill b{display:block;font-size:1.05rem;margin-bottom:5px}
+.skill span{color:var(--muted);font-size:.9rem}
+.skill .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);margin-right:8px;vertical-align:2px}
+
+/* ---------- TIMELINE ---------- */
+.timeline{margin-top:30px;position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--green),var(--violet),rgba(139,92,246,.1))}
+.t-item{position:relative;padding:0 0 28px}
+.t-item::before{content:"";position:absolute;left:-26px;top:6px;width:16px;height:16px;border-radius:50%;
+  background:var(--bg);border:3px solid var(--violet)}
+.t-item.now::before{border-color:var(--green);box-shadow:0 0 14px rgba(46,230,107,.7)}
+.t-when{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.12em;color:var(--green);text-transform:uppercase}
+.t-item h3{margin:5px 0 4px;font-size:1.14rem;font-weight:800}
+.t-item p{margin:0;color:var(--muted);max-width:44rem;font-size:.97rem}
+
+/* ---------- CONTACT ---------- */
+.contact{margin:56px 0 72px;border:1px solid var(--line);border-radius:24px;padding:36px 30px;position:relative;overflow:hidden;
+  background:radial-gradient(640px 300px at 90% -20%,rgba(139,92,246,.45),transparent 60%),radial-gradient(520px 280px at -10% 120%,rgba(46,230,107,.25),transparent 60%),linear-gradient(155deg,#1a0f3d,#0b0618)}
+.contact h2{margin-bottom:8px}
+.contact .sub{margin-bottom:26px}
+.channels{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.channel{display:flex;align-items:center;gap:15px;border:1px solid var(--line);border-radius:16px;padding:18px;
+  background:rgba(11,6,24,.55);text-decoration:none;transition:border-color .15s,transform .15s;min-height:76px}
+.channel:hover{border-color:var(--green);transform:translateY(-2px)}
+.channel .ic{width:46px;height:46px;flex:none;border-radius:13px;display:grid;place-items:center;background:rgba(139,92,246,.18);border:1px solid var(--line)}
+.channel .ic svg{width:22px;height:22px;stroke:#c4b5fd;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.channel.wa .ic{background:rgba(46,230,107,.14);border-color:var(--line2)}
+.channel.wa .ic svg{stroke:var(--green);fill:var(--green);stroke:none}
+.channel small{display:block;color:var(--faint);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-family:"IBM Plex Mono",monospace}
+.channel b{display:block;font-size:1.02rem;margin-top:2px;word-break:break-word}
+footer{border-top:1px solid rgba(167,139,250,.14);padding:26px 0 40px;color:var(--faint);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+
+@media (max-width:820px){
+  .about-grid{grid-template-columns:1fr}
+  .skills{grid-template-columns:1fr 1fr}
+  #spmap{opacity:.4;right:-140px}
+}
+@media (max-width:600px){
+  .hero-inner{padding:44px 0 44px}
+  .grid{grid-template-columns:1fr}
+  .card.wide{grid-column:auto}
+  .channels{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(3,1fr);gap:8px}
+  .stat{padding:13px 10px}
+  .stat b{font-size:1.45rem}
+  .stat span{font-size:.72rem}
+  section{padding-top:48px}
+  .award,.contact{padding:24px 20px}
+  .ctas .btn{flex:1 1 auto;justify-content:center}
+}
+@media (max-width:420px){.skills{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="spmap" width="900" height="760" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-inner">
+      <span class="avail"><i></i>São Paulo, SP · trabalho remoto</span>
+      <h1>Raphael<br><span class="grad">Cruz</span></h1>
+      <p class="role">Analista de Dados <span>|</span> Power BI <span>|</span> SQL <span>|</span> Business Intelligence</p>
+      <p class="lead">Transformo dados de segurança pública e políticas públicas em painéis claros para quem precisa decidir — do cidadão que consulta um indicador ao Secretário que define prioridades.</p>
+      <div class="ctas">
+        <a class="btn btn-wa" href="https://wa.me/5511947393149?text=Ol%C3%A1%2C%20Raphael!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.1 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 1 1 8.38 4.63m8.4-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.49-8.41"/></svg>
+          Chamar no WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="#projetos">Ver projetos</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/raphael-cruz-7a94321aa" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>4</b><span>painéis públicos da SSP-SP sob minha responsabilidade</span></div>
+        <div class="stat"><b>~7</b><span>painéis internos para a alta gestão e o Secretário</span></div>
+        <div class="stat"><b>2026<em>★</em></b><span>ETEK Awards — Ascensão Profissional</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="sobre">
+    <p class="kicker">Sobre</p>
+    <h2>Dados a serviço da segurança pública</h2>
+    <div class="about-grid">
+      <div>
+        <p>Sou <strong>Analista de Dados no Governo do Estado de São Paulo (SSP-SP)</strong> desde agosto de 2025. Cuido de <strong>quatro painéis públicos</strong> de estatística criminal e de <strong>cerca de sete painéis internos</strong> que subsidiam a alta gestão — inclusive o Secretário — nas tomadas de decisão.</p>
+        <p>Antes, fui <strong>analista de dados na Polícia Militar de São Paulo (2022–2025)</strong>. Essa vivência é o meu diferencial: conheço o contexto da segurança pública por dentro e sei traduzir essa realidade em indicadores que fazem sentido para quem decide.</p>
+        <p>Meu trabalho une <strong>Power BI, SQL e Business Intelligence</strong> com uma obsessão simples: painel bom é painel que a pessoa entende em segundos e usa todos os dias.</p>
+      </div>
+      <aside class="factbox" aria-label="Resumo rápido">
+        <h3>Resumo rápido</h3>
+        <div class="fact"><span>Atuação</span><b>SSP-SP · Governo de SP</b></div>
+        <div class="fact"><span>Base</span><b>São Paulo, SP (remoto)</b></div>
+        <div class="fact"><span>Foco</span><b>Segurança e políticas públicas</b></div>
+        <div class="fact"><span>Formação</span><b>MBA em Engenharia de Dados (FIA)</b></div>
+        <div class="fact"><span>Prêmio</span><b>ETEK Awards 2026</b></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="projetos">
+    <p class="kicker">Projetos</p>
+    <h2>Painéis em produção</h2>
+    <p class="sub">Quatro painéis públicos da Secretaria da Segurança Pública de São Paulo e o projeto desenvolvido no curso Power BI do Zero ao Pro. Clique para abrir cada um no Power BI.</p>
+
+    <div class="grid">
+      <a class="card" href="https://app.powerbi.com/view?r=eyJrIjoiNjRmN2FhZWYtMjI2Ny00NTZlLTkyZjUtNzMwYTYwZjdjOTZhIiwidCI6IjNhNzhiMGNkLTdjOGUtNDkyOS04M2Q1LTE5MGE2Y2MwMTM2NSJ9" target="_blank" rel="noopener">
+        <div class="thumb"><span class="tag pub">SSP-SP · Público</span>
+          <svg viewBox="0 0 520 190" preserveAspectRatio="none" aria-hidden="true">
+            <g fill="rgba(139,92,246,.75)"><rect x="40" y="110" width="34" height="58" rx="4"/><rect x="92" y="88" width="34" height="80" rx="4"/><rect x="144" y="98" width="34" height="70" rx="4"/><rect x="196" y="64" width="34" height="104" rx="4"/></g>
+            <polyline points="40,96 110,74 162,84 214,48 300,60 392,30 478,42" fill="none" stroke="#2ee66b" stroke-width="3.5" stroke-linecap="round"/>
+            <g fill="#2ee66b"><circle cx="214" cy="48" r="5"/><circle cx="392" cy="30" r="5"/></g>
+            <ellipse cx="428" cy="118" rx="25" ry="34" fill="none" stroke="rgba(196,181,253,.35)" stroke-width="12"/>
+            <ellipse cx="428" cy="118" rx="25" ry="34" fill="none" stroke="#2ee66b" stroke-width="12" stroke-linecap="round" stroke-dasharray="72 118" stroke-dashoffset="47"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>Violência Contra a Mulher</h3>
+          <p>Painel público da SSP-SP com os indicadores de violência contra a mulher no estado de São Paulo, aberto para consulta da sociedade, da imprensa e de pesquisadores.</p>
+          <span class="open">Abrir no Power BI <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </div>
+      </a>
+
+      <a class="card" href="https://app.powerbi.com/view?r=eyJrIjoiZDE4ZWNiZDUtMjE2Ny00YjgyLWJkNWUtMDY5YzhmYWRhOWE0IiwidCI6IjNhNzhiMGNkLTdjOGUtNDkyOS04M2Q1LTE5MGE2Y2MwMTM2NSJ9" target="_blank" rel="noopener">
+        <div class="thumb"><span class="tag pub">SSP-SP · Público</span>
+          <svg viewBox="0 0 520 190" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="30,140 100,116 170,126 240,84 310,96 380,52 490,64" fill="none" stroke="#8b5cf6" stroke-width="4" stroke-linecap="round"/>
+            <polyline points="30,158 100,146 170,150 240,124 310,130 380,104 490,112" fill="none" stroke="#2ee66b" stroke-width="3.5" stroke-linecap="round"/>
+            <g fill="#c4b5fd"><circle cx="240" cy="84" r="5"/><circle cx="380" cy="52" r="5"/></g>
+            <g fill="rgba(46,230,107,.5)"><rect x="60" y="34" width="70" height="12" rx="6"/><rect x="60" y="56" width="46" height="12" rx="6"/></g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>SPVida</h3>
+          <p>Painel público da SSP-SP dedicado ao acompanhamento dos crimes contra a vida em São Paulo, com séries históricas para leitura rápida da evolução dos indicadores.</p>
+          <span class="open">Abrir no Power BI <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </div>
+      </a>
+
+      <a class="card" href="https://app.powerbi.com/view?r=eyJrIjoiNjc5MWMwZmItOWM5Mi00NzZmLTg5MWEtOTMzMWM2ZTM3MWUxIiwidCI6IjNhNzhiMGNkLTdjOGUtNDkyOS04M2Q1LTE5MGE2Y2MwMTM2NSJ9" target="_blank" rel="noopener">
+        <div class="thumb"><span class="tag pub">SSP-SP · Público</span>
+          <svg viewBox="0 0 520 190" preserveAspectRatio="none" aria-hidden="true">
+            <g fill="rgba(46,230,107,.7)"><rect x="46" y="126" width="30" height="44" rx="4"/><rect x="94" y="104" width="30" height="66" rx="4"/><rect x="142" y="116" width="30" height="54" rx="4"/><rect x="190" y="78" width="30" height="92" rx="4"/><rect x="238" y="92" width="30" height="78" rx="4"/><rect x="286" y="56" width="30" height="114" rx="4"/></g>
+            <polyline points="46,112 110,90 158,102 206,64 254,78 302,42 400,54 486,30" fill="none" stroke="#c4b5fd" stroke-width="3.5" stroke-linecap="round"/>
+            <g fill="#2ee66b"><circle cx="302" cy="42" r="5"/><circle cx="486" cy="30" r="5"/></g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>SPCarga</h3>
+          <p>Painel público da SSP-SP voltado aos crimes envolvendo cargas, apoiando a leitura territorial e temporal desse tipo de ocorrência no estado.</p>
+          <span class="open">Abrir no Power BI <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </div>
+      </a>
+
+      <a class="card" href="https://app.powerbi.com/view?r=eyJrIjoiYzljYThhMjQtODgzYy00N2RjLWI3ZTQtNDUwNTU0NjBjZmI2IiwidCI6IjNhNzhiMGNkLTdjOGUtNDkyOS04M2Q1LTE5MGE2Y2MwMTM2NSJ9" target="_blank" rel="noopener">
+        <div class="thumb"><span class="tag pub">SSP-SP · Público</span>
+          <svg viewBox="0 0 520 190" preserveAspectRatio="none" aria-hidden="true">
+            <g stroke="rgba(167,139,250,.28)" stroke-width="1"><path d="M0 48H520M0 96H520M0 144H520"/></g>
+            <path d="M20 150 C110 138 150 92 230 100 C310 108 350 52 430 58 L500 44 L500 190 L20 190 Z" fill="rgba(139,92,246,.3)"/>
+            <polyline points="20,150 130,120 230,100 330,78 430,58 500,44" fill="none" stroke="#2ee66b" stroke-width="3.5" stroke-linecap="round"/>
+            <g fill="#fff"><circle cx="230" cy="100" r="5"/><circle cx="430" cy="58" r="5"/></g>
+            <g fill="rgba(196,181,253,.55)"><rect x="36" y="26" width="58" height="12" rx="6"/><rect x="108" y="26" width="38" height="12" rx="6"/></g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>Painel Estatístico</h3>
+          <p>O painel estatístico geral da SSP-SP: a porta de entrada pública para os principais indicadores criminais do estado de São Paulo.</p>
+          <span class="open">Abrir no Power BI <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </div>
+      </a>
+
+      <a class="card wide" href="https://app.powerbi.com/view?r=eyJrIjoiZWY0MDQ3MzctNDZhNy00YzMzLTg0MjMtMTE5MDAyZTU3MzNmIiwidCI6IjNhNzhiMGNkLTdjOGUtNDkyOS04M2Q1LTE5MGE2Y2MwMTM2NSJ9" target="_blank" rel="noopener">
+        <div class="thumb"><span class="tag">Projeto · Curso ETEK</span>
+          <svg viewBox="0 0 1040 210" preserveAspectRatio="none" aria-hidden="true">
+            <g fill="rgba(139,92,246,.7)"><rect x="60" y="120" width="44" height="62" rx="5"/><rect x="130" y="92" width="44" height="90" rx="5"/><rect x="200" y="106" width="44" height="76" rx="5"/><rect x="270" y="66" width="44" height="116" rx="5"/></g>
+            <polyline points="60,104 152,76 222,90 292,48 420,66 560,34 700,52 850,26 980,40" fill="none" stroke="#2ee66b" stroke-width="4" stroke-linecap="round"/>
+            <g fill="#2ee66b"><circle cx="292" cy="48" r="6"/><circle cx="850" cy="26" r="6"/></g>
+            <ellipse cx="640" cy="140" rx="27" ry="38" fill="none" stroke="rgba(196,181,253,.35)" stroke-width="13"/>
+            <ellipse cx="640" cy="140" rx="27" ry="38" fill="none" stroke="#2ee66b" stroke-width="13" stroke-linecap="round" stroke-dasharray="80 132" stroke-dashoffset="53"/>
+            <g fill="rgba(46,230,107,.45)"><rect x="760" y="112" width="180" height="14" rx="7"/><rect x="760" y="140" width="124" height="14" rx="7"/><rect x="760" y="168" width="150" height="14" rx="7"/></g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>Data Toys</h3>
+          <p>Projeto desenvolvido no curso <strong>Power BI do Zero ao Pro</strong> (Karine Lago / ETEK).</p>
+          <span class="open">Abrir no Power BI <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section id="premio">
+    <p class="kicker">Reconhecimento</p>
+    <div class="award">
+      <div class="trophy" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg>
+      </div>
+      <p class="year">ETEK Awards · 2026</p>
+      <h3>Vencedor na categoria Ascensão Profissional</h3>
+      <p>Vencedor do ETEK Awards 2026 na categoria Ascensão Profissional, no âmbito do curso Power BI do Zero ao Pro, da Karine Lago (ETEK) — reconhecimento à evolução construída com estudo consistente e aplicação prática no trabalho.</p>
+    </div>
+  </section>
+
+  <section id="competencias">
+    <p class="kicker">Competências</p>
+    <h2>O que eu entrego</h2>
+    <div class="skills">
+      <div class="skill"><b><span class="dot"></span>Microsoft Power BI</b><span>Dashboards públicos e executivos, do modelo de dados à experiência de leitura.</span></div>
+      <div class="skill"><b><span class="dot"></span>SQL</b><span>Consultas, tratamento e preparação de bases para análise e relatórios.</span></div>
+      <div class="skill"><b><span class="dot"></span>Business Intelligence</b><span>Indicadores, séries históricas e leitura territorial para gestão.</span></div>
+      <div class="skill"><b><span class="dot"></span>Análise de dados</b><span>Da pergunta certa ao insight acionável, sem ruído.</span></div>
+      <div class="skill"><b><span class="dot"></span>Visualização de dados</b><span>Painéis que se leem em segundos: hierarquia, cor e contexto na medida certa.</span></div>
+      <div class="skill"><b><span class="dot"></span>Segurança pública</b><span>Domínio do tema por dentro: operação, estatística criminal e políticas públicas.</span></div>
+    </div>
+  </section>
+
+  <section id="trajetoria">
+    <p class="kicker">Trajetória</p>
+    <h2>Do campo aos dados</h2>
+    <div class="timeline">
+      <div class="t-item now">
+        <span class="t-when">Ago 2025 — atual</span>
+        <h3>Analista de Dados · Governo do Estado de São Paulo (SSP-SP)</h3>
+        <p>Responsável por 4 painéis públicos de estatística e cerca de 7 painéis internos para a alta gestão, subsidiando inclusive o Secretário nas tomadas de decisão.</p>
+      </div>
+      <div class="t-item">
+        <span class="t-when">2026 — 2028</span>
+        <h3>MBA em Engenharia de Dados · FIA</h3>
+        <p>Especialização em andamento, aprofundando arquitetura e engenharia de dados.</p>
+      </div>
+      <div class="t-item">
+        <span class="t-when">2022 — 2025</span>
+        <h3>Analista de Dados · Polícia Militar de São Paulo</h3>
+        <p>Análise de dados aplicada à operação policial, ponte entre a realidade do campo e a gestão.</p>
+      </div>
+      <div class="t-item">
+        <span class="t-when">2024</span>
+        <h3>Bacharel em Sistemas de Informação · FMU</h3>
+        <p>Formação em tecnologia que sustenta a base técnica do trabalho com dados.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" style="padding-top:8px">
+    <div class="contact">
+      <p class="kicker">Contato</p>
+      <h2>Vamos conversar?</h2>
+      <p class="sub">Aberto a oportunidades remotas como Analista de Dados / BI e a conversas sobre dados, Power BI e políticas públicas. O caminho mais rápido é o WhatsApp.</p>
+      <div class="channels">
+        <a class="channel wa" href="https://wa.me/5511947393149?text=Ol%C3%A1%2C%20Raphael!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar." target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.1 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 1 1 8.38 4.63m8.4-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.49-8.41"/></svg></span>
+          <span><small>WhatsApp / Celular</small><b>(11) 94739-3149</b></span>
+        </a>
+        <a class="channel" href="mailto:raphaziilldo@gmail.com">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+          <span><small>E-mail</small><b>raphaziilldo@gmail.com</b></span>
+        </a>
+        <a class="channel" href="https://www.linkedin.com/in/raphael-cruz-7a94321aa" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-3a2.5 2.5 0 0 1 5 0v3"/></svg></span>
+          <span><small>LinkedIn</small><b>linkedin.com/in/raphael-cruz-7a94321aa</b></span>
+        </a>
+        <a class="channel" href="tel:+5511947393149">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>
+          <span><small>Telefone</small><b>+55 11 94739-3149</b></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Raphael Cruz · Analista de Dados — Power BI · SQL · BI</span>
+    <span>São Paulo, SP · remoto</span>
+  </div>
+</footer>
+
+<script>
+// Mapa do estado de SP em pontos de luz (polígono simplificado, grade de pontos)
+(function(){
+  var canvas=document.getElementById('spmap');
+  if(!canvas||!canvas.getContext)return;
+  var ctx=canvas.getContext('2d');
+  var W=canvas.width,H=canvas.height;
+  // Contorno aproximado do estado de SP (coordenadas normalizadas 0..1)
+  var poly=[[0.06,0.42],[0.10,0.30],[0.20,0.20],[0.33,0.16],[0.44,0.10],[0.55,0.13],[0.63,0.08],[0.72,0.12],[0.80,0.20],[0.88,0.24],[0.94,0.34],[0.90,0.44],[0.95,0.52],[0.88,0.60],[0.80,0.58],[0.74,0.68],[0.66,0.64],[0.58,0.74],[0.48,0.70],[0.40,0.80],[0.31,0.74],[0.24,0.82],[0.16,0.74],[0.10,0.62],[0.04,0.54]];
+  function inside(x,y){
+    var c=false;
+    for(var i=0,j=poly.length-1;i<poly.length;j=i++){
+      var xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];
+      if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;
+    }
+    return c;
+  }
+  // Capital (aprox.) para o ponto de destaque
+  var cap=[0.72,0.60];
+  var step=17,pts=[];
+  for(var y=step/2;y<H;y+=step){
+    for(var x=step/2;x<W;x+=step){
+      var nx=x/W,ny=y/H;
+      if(inside(nx,ny)){
+        var d=Math.hypot(nx-cap[0],(ny-cap[1])*1.15);
+        pts.push({x:x,y:y,d:d,seed:Math.random()});
+      }
+    }
+  }
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    for(var k=0;k<pts.length;k++){
+      var p=pts[k];
+      var tw=reduce?0.75:0.55+0.45*Math.sin(t/900+p.seed*6.28);
+      var near=Math.max(0,1-p.d*2.6);
+      var r=1.6+near*2.6+tw*0.7;
+      var green=near>0.45||p.seed>0.93;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,r,0,6.283);
+      ctx.fillStyle=green?('rgba(46,230,107,'+(0.35+0.6*tw)+')'):('rgba(167,139,250,'+(0.28+0.5*tw)+')');
+      if(green&&near>0.6){ctx.shadowColor='rgba(46,230,107,.9)';ctx.shadowBlur=12;}else{ctx.shadowBlur=0;}
+      ctx.fill();
+    }
+    // Pulso na capital
+    var cx=cap[0]*W,cy=cap[1]*H;
+    ctx.shadowBlur=0;
+    ctx.beginPath();ctx.arc(cx,cy,5,0,6.283);ctx.fillStyle='#2ee66b';ctx.fill();
+    if(!reduce){
+      var pr=10+((t/28)%46);
+      ctx.beginPath();ctx.arc(cx,cy,pr,0,6.283);
+      ctx.strokeStyle='rgba(46,230,107,'+Math.max(0,0.55-pr/110)+')';ctx.lineWidth=2;ctx.stroke();
+    }
+  }
+  if(reduce){draw(0);}
+  else{
+    var raf;
+    function loop(t){draw(t);raf=requestAnimationFrame(loop);}
+    raf=requestAnimationFrame(loop);
+    document.addEventListener('visibilitychange',function(){
+      if(document.hidden){cancelAnimationFrame(raf);}
+      else{raf=requestAnimationFrame(loop);}
+    });
+  }
+})();
+</script>
+</body>
+</html>
